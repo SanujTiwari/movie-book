@@ -1,0 +1,87 @@
+.confirm-container {
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.confirm-content-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Simple Card */
+.confirm-card {
+  width: 100%;
+  max-width: 450px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 25px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.confirm-card h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #facc15;
+}
+
+.confirm-card p {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+}
+
+/* Ticket Box */
+.ticket-box {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 15px;
+  text-align: left;
+}
+
+.ticket-box h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #22c55e;
+}
+
+.ticket-box p {
+  font-size: 13px;
+  margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  color: #cbd5e1;
+}
+
+.ticket-box span {
+  font-weight: bold;
+  color: white;
+}
+
+/* Button */
+.back-btn {
+  margin-top: 18px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  background: #2563eb;
+  color: white;
+}
+
+.back-btn:hover {
+  background: #1d4ed8;
+}

@@ -1,0 +1,82 @@
+.hall-container {
+  min-height: 100vh;
+  padding: 30px 15px;
+  background: #0f172a;
+  color: white;
+}
+
+.hall-wrapper {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Title */
+.hall-title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 25px;
+  color: #facc15;
+}
+
+/* Grid */
+.hall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+}
+
+/* Hall Card */
+.hall-card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.hall-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.hall-card p {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+/* Button */
+.hall-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+}
+
+.hall-card button:hover {
+  background: #1d4ed8;
+}
+
+/* No Hall Found */
+.no-halls {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.no-halls button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #dc2626;
+  color: white;
+}
+
+.no-halls button:hover {
+  background: #b91c1c;
+}

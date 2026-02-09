@@ -1,0 +1,139 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+}
+
+.dashboard-wrapper {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+/* TITLE */
+.section-title {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #facc15;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.filters input,
+.filters select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  outline: none;
+  font-size: 14px;
+  background: #1e293b;
+  color: white;
+}
+
+.filters input::placeholder {
+  color: #94a3b8;
+}
+
+/* MOVIE GRID */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+/* MOVIE CARD */
+.movie-card {
+  background: #1e293b;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* MOVIE INFO */
+.movie-info {
+  padding: 12px;
+}
+
+.movie-info h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.movie-meta {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* BOOK BUTTON */
+.btn-book-center {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+}
+
+.btn-book-center:hover {
+  background: #1d4ed8;
+}
+
+/* POPUP */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: #1e293b;
+  padding: 25px;
+  width: 330px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #334155;
+}
+
+.popup-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.popup-buttons button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+}
+
+.popup-buttons button:hover {
+  background: #1d4ed8;
+}
+
+.close-btn {
+  display: inline-block;
+  margin-top: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #f87171;
+}
