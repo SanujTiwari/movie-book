@@ -1,37 +1,73 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
-import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
 import CinemaHalls from "./pages/CinemaHalls";
 import ShowTimings from "./pages/ShowTimings";
 import Confirmation from "./pages/Confirmation";
-import SeatSelection from "./pages/SeatSelection";
-import MovieDetails from "./pages/MovieDetails";
 
-function App() {
+
+const ProtectedRoute = ({ children }) => {
+  const user = JSON.parse(localStorage.getItem("loggedUser"));
+
+  if (!user) {
+    return <Navigate to="/login" />;
+  }
+
+  return children;
+};
+
+const App = () => {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
-        {/* Default Page */}
-        <Route path="/" element={<Dashboard />} />
+        
+        <Route path="/" element={<Navigate to="/login" />} />
 
-        {/* Auth Pages */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        <Route path="/movie/:id" element={<MovieDetails />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
 
-        {/* Booking Flow */}
-        <Route path="/cinemas/:movieId" element={<CinemaHalls />} />
-        <Route path="/show/:movieId/:hallId" element={<ShowTimings />} />
-        <Route path="/success" element={<Confirmation />} />
+        <Route
+          path="/cinemas/:movieId"
+          element={
+            <ProtectedRoute>
+              <CinemaHalls />
+            </ProtectedRoute>
+          }
+        />
 
-        {/* Seat Selection */}
-        <Route path="/seats/:movieId/:hallId/:time" element={<SeatSelection />} />
+        <Route
+          path="/showtimings/:movieId/:hallId"
+          element={
+            <ProtectedRoute>
+              <ShowTimings />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/confirmation/:movieId/:hallId"
+          element={
+            <ProtectedRoute>
+              <Confirmation />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
-}
+};
 
 export default App;

@@ -1,14 +1,52 @@
-import { useNavigate } from "react-router-dom";
-import { getData } from "../utils/storage";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { getData, saveData } from "../utils/storage";
 import Navbar from "../components/Navbar";
+import { halls } from "../data/halls";
 import "./Confirmation.css";
 
 const Confirmation = () => {
   const navigate = useNavigate();
+  const { movieId, hallId } = useParams();
+  const location = useLocation();
 
-  // Get last booking
+  
+  const query = new URLSearchParams(location.search);
+  const time = query.get("time");
+  const city = query.get("city");
+
+  const date = new Date().toDateString();
+
+  
+  const loggedUser = getData("loggedUser");
+
+  
+  const selectedHall = halls.find(
+    (h) => h.id === parseInt(hallId)
+  );
+
+  
+  const bookingDetails = {
+    user: loggedUser?.email || "Guest",
+    movieId,
+    city,
+    cinemaHall: selectedHall?.name || "Unknown Hall",
+    date,
+    time,
+  };
+
   const bookings = getData("bookings") || [];
-  const lastBooking = bookings[bookings.length - 1];
+
+  const alreadySaved = bookings.some(
+    (b) =>
+      b.movieId === movieId &&
+      b.hallId === hallId &&
+      b.time === time &&
+      b.date === date
+  );
+
+  if (!alreadySaved) {
+    saveData("bookings", [...bookings, bookingDetails]);
+  }
 
   return (
     <div className="confirm-container">
@@ -17,45 +55,41 @@ const Confirmation = () => {
       <div className="confirm-content-wrapper">
         <div className="confirm-card">
           <h2>Booking Confirmed</h2>
-          <p>Your ticket has been booked successfully.</p>
+          <p>Your ticket has been successfully booked.</p>
 
-          {lastBooking && (
-            <div className="ticket-box">
-              <h3>Ticket Details</h3>
+          <div className="ticket-box">
+            <h3>Ticket Details</h3>
 
-              <p>
-                User: <span>{lastBooking.user}</span>
-              </p>
+            <p>
+              User: <span>{bookingDetails.user}</span>
+            </p>
 
-              <p>
-                Date: <span>{lastBooking.date}</span>
-              </p>
+            <p>
+              City: <span>{bookingDetails.city}</span>
+            </p>
 
-              <p>
-                Time: <span>{lastBooking.time}</span>
-              </p>
+            <p>
+              Cinema Hall: <span>{bookingDetails.cinemaHall}</span>
+            </p>
 
-              <p>
-                Seats:{" "}
-                <span>
-                  {lastBooking.seats
-                    ? lastBooking.seats.join(", ")
-                    : "N/A"}
-                </span>
-              </p>
+            <p>
+              Date: <span>{bookingDetails.date}</span>
+            </p>
 
-              <p>
-                Movie ID: <span>{lastBooking.movieId}</span>
-              </p>
+            <p>
+              Time: <span>{bookingDetails.time}</span>
+            </p>
 
-              <p>
-                Hall ID: <span>{lastBooking.hallId}</span>
-              </p>
-            </div>
-          )}
+            <p>
+              Movie ID: <span>{bookingDetails.movieId}</span>
+            </p>
+          </div>
 
-          <button className="back-btn" onClick={() => navigate("/")}>
-            Back to Home
+          <button
+            className="back-btn"
+            onClick={() => navigate("/dashboard")}
+          >
+            Back to Dashboard
           </button>
         </div>
       </div>

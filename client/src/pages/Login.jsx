@@ -17,11 +17,13 @@ const Login = () => {
     );
 
     if (validUser) {
-  saveData("loggedUser", validUser);
-  alert("Login Successful , Enjoy Your Movie");
-  navigate("/");
+      saveData("loggedUser", validUser);
+
+      alert("Login Successful, Enjoy Your Movie");
+
+      navigate("/dashboard");
     } else {
-      alert("Oops ! Invalid Email or Password ");
+      alert("Oops! Invalid Email or Password");
     }
   };
 
@@ -47,8 +49,7 @@ const Login = () => {
         <button onClick={handleLogin}>Login</button>
 
         <p>
-          Don't have an account ?{" "}
-          <Link to="/register">Signup</Link>
+          Don't have an account? <Link to="/register">Signup</Link>
         </p>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import "./ShowTimings.css";
@@ -6,6 +6,11 @@ import "./ShowTimings.css";
 const ShowTimings = () => {
   const { movieId, hallId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  
+  const query = new URLSearchParams(location.search);
+  const city = query.get("city");
 
   const [selectedTime, setSelectedTime] = useState("");
 
@@ -14,9 +19,11 @@ const ShowTimings = () => {
   const handleBooking = (time) => {
     setSelectedTime(time);
 
-    // Go to Seat Selection Page
+    
     setTimeout(() => {
-      navigate(`/seats/${movieId}/${hallId}/${time}`);
+      navigate(
+        `/confirmation/${movieId}/${hallId}?time=${time}&city=${city}`
+      );
     }, 300);
   };
 
@@ -45,6 +52,12 @@ const ShowTimings = () => {
               </button>
             ))}
           </div>
+
+          {selectedTime && (
+            <p className="selected-time">
+              Selected Show Time: <b>{selectedTime}</b>
+            </p>
+          )}
         </div>
       </div>
     </div>

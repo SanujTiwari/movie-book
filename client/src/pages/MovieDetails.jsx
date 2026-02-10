@@ -30,12 +30,11 @@ const MovieDetails = () => {
       <Navbar />
 
       <div className="details-content">
-        {/* Poster */}
+      
         <div className="poster-wrapper">
           <img src={movie.Poster} alt={movie.Title} />
         </div>
 
-        {/* Info */}
         <div className="info-wrapper">
           <h1>{movie.Title}</h1>
 
@@ -43,7 +42,6 @@ const MovieDetails = () => {
             {movie.Year} • {movie.Runtime} • {movie.Rated}
           </p>
 
-          {/* Genres */}
           <div className="tags">
             {movie.Genre.split(", ").map((g) => (
               <span key={g} className="tag">
@@ -52,10 +50,10 @@ const MovieDetails = () => {
             ))}
           </div>
 
-          {/* Plot */}
+          
           <p className="plot">{movie.Plot}</p>
 
-          {/* Credits */}
+    
           <div className="credits">
             <p>
               <strong>Director:</strong> {movie.Director}
@@ -65,7 +63,7 @@ const MovieDetails = () => {
             </p>
           </div>
 
-          {/* Button */}
+      
           <button
             className="btn-book"
             onClick={() => navigate(`/cinemas/${id}`)}

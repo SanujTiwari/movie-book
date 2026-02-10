@@ -14,12 +14,27 @@ const Register = () => {
 
   const handleRegister = () => {
     const users = getData("users") || [];
-    users.push(user);
 
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(user.email)) {
+      alert("Please enter a valid email address (example@gmail.com)");
+      return;
+    }
+    
+    const alreadyExists = users.find((u) => u.email === user.email);
+
+    if (alreadyExists) {
+      alert("This email is already registered. Please login.");
+      return;
+    }
+
+    users.push(user);
     saveData("users", users);
 
     alert("Registration Successful, You Can Login Now");
-    navigate("/");
+
+    navigate("/login");
   };
 
   return (
@@ -48,8 +63,7 @@ const Register = () => {
         <button onClick={handleRegister}>Signup</button>
 
         <p>
-          Already have an account?{" "}
-          <Link to="/">Login</Link>
+          Already have an account? <Link to="/login">Login</Link>
         </p>
       </div>
     </div>

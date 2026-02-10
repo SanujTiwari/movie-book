@@ -14,7 +14,6 @@
   padding: 20px;
 }
 
-/* Simple Card */
 .confirm-card {
   width: 100%;
   max-width: 450px;
@@ -42,7 +41,7 @@
   margin-bottom: 18px;
 }
 
-/* Ticket Box */
+
 .ticket-box {
   background: #0f172a;
   border: 1px solid #334155;
@@ -70,7 +69,7 @@
   color: white;
 }
 
-/* Button */
+
 .back-btn {
   margin-top: 18px;
   padding: 10px 16px;

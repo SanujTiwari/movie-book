@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "./Navbar.css";
 
@@ -7,24 +7,28 @@ const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
 
-  // Load logged user
+  // ✅ Load logged user whenever route changes
   useEffect(() => {
     const loggedUser = JSON.parse(localStorage.getItem("loggedUser"));
     setUser(loggedUser);
-  }, []);
+  }, [location]);
 
-  // Logout
+  // ✅ Logout
   const handleLogout = () => {
     localStorage.removeItem("loggedUser");
     setUser(null);
-    navigate("/");
+    setOpenMenu(false);
+
+    // ✅ Redirect to Login page
+    navigate("/login");
   };
 
   return (
     <nav className="navbar">
       {/* Logo */}
-      <h2 className="logo" onClick={() => navigate("/")}>
+      <h2 className="logo" onClick={() => navigate("/dashboard")}>
         🎬 MovieBook
       </h2>
 
@@ -55,9 +59,10 @@ const Navbar = () => {
               <div className="dropdown">
                 <p className="dropdown-item">{user.email}</p>
 
-                <Link to="/profile" className="dropdown-item">
+                {/* ❌ Profile Page not required, so remove */}
+                {/* <Link to="/profile" className="dropdown-item">
                   Profile
-                </Link>
+                </Link> */}
 
                 <button onClick={handleLogout} className="dropdown-logout">
                   Logout

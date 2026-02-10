@@ -1,82 +1,126 @@
 .hall-container {
+  width: 100%;
   min-height: 100vh;
-  padding: 30px 15px;
-  background: #0f172a;
-  color: white;
+  /* background handled by index.css */
 }
 
 .hall-wrapper {
-  max-width: 900px;
-  margin: auto;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px;
 }
 
-/* Title */
 .hall-title {
   text-align: center;
-  font-size: 24px;
-  margin-bottom: 25px;
-  color: #facc15;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: var(--shadow-sm);
 }
 
-/* Grid */
 .hall-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
 }
 
 /* Hall Card */
 .hall-card {
-  background: #1e293b;
-  padding: 18px;
-  border-radius: 8px;
-  border: 1px solid #334155;
+  background: var(--bg-surface);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.hall-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--color-primary);
+  opacity: 0.7;
+}
+
+.hall-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: var(--color-primary);
 }
 
 .hall-card h3 {
-  font-size: 18px;
+  font-size: 1.25rem;
+  font-weight: 600;
   margin-bottom: 8px;
+  color: var(--text-main);
 }
 
 .hall-card p {
-  font-size: 14px;
-  color: #cbd5e1;
-  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* Button */
 .hall-card button {
   width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-hover);
+  color: var(--color-primary);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  transition: all var(--transition-fast);
   cursor: pointer;
-
-  background: #2563eb;
-  color: white;
-  font-size: 14px;
 }
 
 .hall-card button:hover {
-  background: #1d4ed8;
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
 }
 
-/* No Hall Found */
 .no-halls {
   text-align: center;
-  margin-top: 30px;
+  margin-top: 60px;
+  padding: 40px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+.no-halls p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
 }
 
 .no-halls button {
-  margin-top: 12px;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  background: #dc2626;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
   color: white;
+  font-weight: 600;
+  transition: all var(--transition-fast);
 }
 
 .no-halls button:hover {
-  background: #b91c1c;
+  background: #dc2626;
+  /* darker red */
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
 }

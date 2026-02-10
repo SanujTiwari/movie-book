@@ -1,41 +1,56 @@
-import { halls } from "../data/halls";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import "./CinemaHalls.css";
+
+
+import { halls } from "../data/halls";
 
 const CinemaHalls = () => {
   const { movieId } = useParams();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const location = useLocation();
 
-  const city = searchParams.get("city") || "Jalandhar";
+  const query = new URLSearchParams(location.search);
+  const city = query.get("city");
 
-  // Filter halls by city
-  const filteredHalls = halls.filter((hall) => hall.location === city);
+  
+  const filteredHalls = halls.filter(
+    (hall) => hall.location === city
+  );
 
   return (
     <div className="hall-container">
       <Navbar />
 
       <div className="hall-wrapper">
-        <h2 className="hall-title">Cinemas in {city}</h2>
+      
+        <h2 className="hall-title">Cinema Halls in {city}</h2>
 
+      
         {filteredHalls.length === 0 ? (
           <div className="no-halls">
-            <h3>No cinemas found in {city}</h3>
-            <button onClick={() => navigate("/")}>Go Back</button>
+            <p>No cinema halls available for this city.</p>
+
+            <button onClick={() => navigate("/dashboard")}>
+              Back to Dashboard
+            </button>
           </div>
         ) : (
+
           <div className="hall-grid">
             {filteredHalls.map((hall) => (
               <div key={hall.id} className="hall-card">
                 <h3>{hall.name}</h3>
-                <p>Location: {hall.location}</p>
+                <p>{hall.location}</p>
 
                 <button
-                  onClick={() => navigate(`/show/${movieId}/${hall.id}`)}
+                  onClick={() =>
+                    navigate(
+                      `/showtimings/${movieId}/${hall.id}?city=${city}`
+                    )
+                  }
                 >
-                  Select Show Time
+                  Select Hall
                 </button>
               </div>
             ))}

@@ -16,22 +16,26 @@ const Dashboard = () => {
     "Amritsar",
     "Phagwara",
     "Ludhiana",
-    "Hoshiarpur"
+    "Hoshiarpur",
   ];
 
   // Fetch Movies
   useEffect(() => {
     const fetchMovies = async () => {
-      const res = await fetch(
-        `https://www.omdbapi.com/?apikey=${
-          import.meta.env.VITE_OMDB_KEY
-        }&s=${search}`
-      );
+      try {
+        const res = await fetch(
+          `https://www.omdbapi.com/?apikey=${
+            import.meta.env.VITE_OMDB_KEY
+          }&s=${search}`
+        );
 
-      const data = await res.json();
+        const data = await res.json();
 
-      if (data.Search) {
-        setMovies(data.Search);
+        if (data.Search) {
+          setMovies(data.Search);
+        }
+      } catch (error) {
+        console.error("Failed to fetch movies:", error);
       }
     };
 
@@ -54,7 +58,6 @@ const Dashboard = () => {
       <Navbar />
 
       <div className="dashboard-wrapper">
-        {/* Page Title */}
         <h2 className="section-title">Movie List</h2>
 
         {/* Filters */}
